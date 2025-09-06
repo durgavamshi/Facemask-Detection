@@ -1,0 +1,64 @@
+{% extends 'users/userbase.html' %}
+{% block title %}User List{% endblock %}
+{% block user_list %}active{% endblock %}
+{% block content %}
+    <style>
+        .jumbotron {
+            font-family: "Book Antiqua";
+            background: #e9e8e6;
+            margin-top: 100px;
+            height: 450px;
+        }
+
+        .card {
+            width: 75%;
+            margin-left: 270px;
+
+
+        }
+
+        .text-primary {
+            font-family: "Book Antiqua";
+        }
+    </style>
+
+
+    <div class="jumbotron">
+        <center>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-header">
+                        <h1 class="text-center h3 text-primary"> Test Results</h1>
+                    </div>
+                    <div class="card card-body">
+                        <table  class="table table-striped table-hover">
+                            <thead>
+                            <tr>
+                               <tr class="table-danger">
+        <th>S.No</th>
+        <th>File Name</th>
+        <th>Date</th>
+        <th>Image</th>
+        <th>Download</th>
+      </tr>
+                            </tr>
+                            </thead>
+                            <tbody>
+                             {% for i in data %}
+     <tr style="color: black; ">
+     <td>{{forloop.counter}}</td>
+     <td>{{i.filename}}</td>
+     <td>{{i.cdate}}</td>
+     <td><img src="{{i.file}}" width="45" height="40"> </td>
+     <td><a class="btn-link" href="{{ i.file }}" target="_blank">Download</a></td>
+     </tr>
+    {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </center>
+    </div>
+
+{% endblock %}
